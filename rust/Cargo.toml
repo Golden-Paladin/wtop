@@ -1,0 +1,15 @@
+[package]
+name = "wtop"
+version = "1.0.0"
+edition = "2021"
+description = "btop-style resource monitor for the Windows terminal"
+
+# No dependencies: everything talks to the Windows API directly, which keeps the exe small.
+[dependencies]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
