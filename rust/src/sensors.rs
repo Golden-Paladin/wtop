@@ -1093,6 +1093,21 @@ mod tests {
     }
 
     #[test]
+    fn ryzen_package_sensor_requires_a_valid_reading() {
+        let groups: Vec<_> = (0..16).map(|i| (0, vec![i * 2, i * 2 + 1])).collect();
+        let topo = CoreTopology::from_groups(32, &groups);
+        let read = |value| parse_lhm_rows(
+            &[("Core (Tctl/Tdie)", "/amdcpu/0/temperature/2", value)], &topo);
+        let unavailable = read(0.0);
+        assert_eq!(unavailable.package, None);
+        assert!(unavailable.cores.is_empty());
+        let available = read(63.5);
+        assert_eq!(available.package, Some(63.5));
+        assert!(available.cores.is_empty());
+        assert_eq!(select_cpu_temps(&[Some(available.clone())], None), available);
+    }
+
+    #[test]
     fn lhm_rows_and_source_selection() {
         let topo = CoreTopology::from_groups(4, &[(0, vec![0, 1]), (0, vec![2, 3])]);
         let lhm = parse_lhm_rows(

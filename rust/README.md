@@ -75,3 +75,6 @@ The same as the Python version: see [../python/README.md](../python/README.md), 
 | `src/theme.rs`, `src/json.rs`, `src/input.rs` | themes, a tiny JSON reader/writer, key & mouse event types |
 | `build.rs` | embeds the icon and version info with `rc.exe` |
 | `installer/wtop.iss` | Inno Setup installer script |
+
+CPU temperature setup: run LibreHardwareMonitor as administrator and keep it running with its WMI provider enabled. wtop automatically reconnects to its sensor provider. On AMD Ryzen, Core (Tctl/Tdie) is displayed as the CPU package temperature; it is not copied to individual cores. Zero or unavailable readings are ignored. If no valid temperature appears in LibreHardwareMonitor itself, its hardware access must be working before wtop can display a value.
+
